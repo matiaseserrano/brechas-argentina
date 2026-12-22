@@ -51,7 +51,7 @@ test('sin la comprobación no se envía nada y se conserva el texto', async () =
   conTurnstile((opciones) => opciones['error-callback']())
   const envio = spyOn(window, 'fetch')
   $<HTMLFormElement>('#aviso').requestSubmit()
-  await hasta(() => $('#estado').textContent!.includes('no eres un programa'))
+  await hasta(() => $('#estado').textContent!.includes('no sos un programa'))
   await hasta(() => !enviar.disabled)
   expect(envio).not.toHaveBeenCalled()
   envio.mockRestore()

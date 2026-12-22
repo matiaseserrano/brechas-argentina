@@ -105,7 +105,7 @@ function actualizar(texto: HTMLTextAreaElement) {
     !cifradoDisponible || texto.readOnly || faltan > 0 || texto.value.length > texto.maxLength
   if (!cifradoDisponible)
     estado.textContent =
-      'Para cifrar el aviso, abre la web por HTTPS en un navegador compatible con Web Crypto.'
+      'Para cifrar el aviso, abrí la web por HTTPS en un navegador compatible con Web Crypto.'
   sinScript.hidden = true
   return { button, estado, mensaje }
 }
@@ -150,10 +150,10 @@ document.addEventListener('submit', async (event) => {
   button.setAttribute('aria-busy', 'true')
   estado.textContent = ''
   const sinComprobar =
-    'No hemos podido comprobar que no eres un programa. Inténtalo de nuevo, desactiva los bloqueadores en esta página o escríbenos por correo.'
+    'No pudimos comprobar que no sos un programa. Intentá de nuevo, desactivá los bloqueadores en esta página o escribinos por correo.'
   try {
     const codigo = await comprobar(form.querySelector<HTMLElement>('#comprobacion')!, () => {
-      estado.textContent = 'Marca la casilla para terminar de enviar el aviso.'
+      estado.textContent = 'Marcá la casilla para terminar de enviar el aviso.'
     }).catch(() => undefined)
     if (!codigo) {
       estado.textContent = sinComprobar
@@ -186,11 +186,10 @@ document.addEventListener('submit', async (event) => {
           ? 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.'
           : res.status === 403
             ? sinComprobar
-            : 'No se pudo guardar el aviso. Vuelve a intentarlo más tarde.'
+            : 'No se pudo guardar el aviso. Intentá de nuevo más tarde.'
     }
   } catch {
-    estado.textContent =
-      'No hemos podido confirmar el envío. Comprueba tu conexión e inténtalo de nuevo.'
+    estado.textContent = 'No pudimos confirmar el envío. Revisá tu conexión e intentá de nuevo.'
   } finally {
     button.removeAttribute('aria-busy')
     texto.readOnly = false

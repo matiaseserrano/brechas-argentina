@@ -53,7 +53,7 @@ export function descripcionBrecha({ hechos, titulo }: Pick<Brecha, 'hechos' | 't
   return (
     frases(`${titulo}. ${hechos}`, titulo.length + 2) ??
     frases(hechos, 80) ??
-    `${titulo}. Consulta los datos afectados, la respuesta de la entidad y qué puedes hacer.`
+    `${titulo}. Consultá los datos afectados, la respuesta de la entidad y qué podés hacer.`
   )
 }
 
@@ -96,10 +96,10 @@ export function descripcionEmpresa(
 ) {
   return elegir(
     limites.descripcion,
-    historial + ' Consulta los datos afectados, las medidas y las fuentes.',
-    historial + ' Consulta los datos afectados y las fuentes.',
-    historial + ' Consulta las fuentes.',
+    historial + ' Consultá los datos afectados, las medidas y las fuentes.',
+    historial + ' Consultá los datos afectados y las fuentes.',
+    historial + ' Consultá las fuentes.',
     historial,
-    `${nombre} registra ${casos.length} brechas documentadas, la última del ${fecha(casos[0].fecha)}. Consulta los datos afectados y las fuentes.`,
+    `${nombre} registra ${casos.length} brechas documentadas, la última del ${fecha(casos[0].fecha)}. Consultá los datos afectados y las fuentes.`,
   )
 }
