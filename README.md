@@ -1,6 +1,10 @@
+![Portada de Brechas Argentina con los últimos casos del registro y los incidentes de 2025 según el CERT.ar](.github/portada.png)
+
 # Brechas Argentina
 
 Registro público de brechas de seguridad y exposición de datos personales en Argentina. Cada ficha recoge la organización, la fecha, los datos afectados, el nivel de riesgo y las fuentes públicas del caso.
+
+[Casos](migrations/0001_registro.sql) · [Agregar un incidente](DEVELOPMENT.md#agregar-un-incidente) · [Seguridad](.github/SECURITY.md)
 
 > **En construcción.** El nombre y el dominio son provisorios. El sitio todavía no está publicado.
 
@@ -12,7 +16,24 @@ Es un fork de [brechas.es](https://github.com/midudev/brechas.es), de Miguel Án
 - **Guías:** qué hacer si se filtró tu DNI, CBU, tarjeta, contraseña, teléfono o datos de salud, con los trámites del BCRA, la AAIP y la UFECI.
 - **Estadísticas:** los incidentes que informa cada año el CERT.ar, con descarga en CSV y JSON.
 - **Avisos privados:** un formulario que cifra el mensaje en el navegador y funciona sin nombre ni correo.
-- **MCP:** la herramienta `search_breaches` permite consultar el registro desde un asistente, en `/mcp`.
+
+## MCP
+
+La herramienta `search_breaches` permite consultar el registro desde un asistente. Busca por empresa u organismo, fecha del aviso, nivel de riesgo o datos afectados y devuelve las fichas con sus fuentes.
+
+Mientras el sitio no esté publicado, funciona en local: arrancá el proyecto con `bun run dev` y agregá el servidor.
+
+### Codex
+
+```bash
+codex mcp add brechas-argentina --url http://localhost:4321/mcp
+```
+
+### Claude Code
+
+```bash
+claude mcp add --transport http brechas-argentina http://localhost:4321/mcp
+```
 
 ## Colaborar
 
