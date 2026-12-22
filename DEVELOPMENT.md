@@ -16,7 +16,7 @@ El desarrollo local no requiere credenciales. Para gestionar la instancia de pro
 
 Para generar y desplegar una misma compilación usa `bunx cf build`, `bunx cf deploy --prebuilt --dry-run` y finalmente `bunx cf deploy --prebuilt`. Comprobá las páginas con `bun run verificar https://<dominio>`.
 
-El nombre y el dominio se definen en `src/data/sitio.ts`. Mientras el dominio termine en `.example`, no se puede desplegar. Cloudflare fuerza HTTPS y una regla de redirección permanente (308) envía `www` al dominio principal conservando la ruta y los parámetros. El registro DNS de `www` debe estar bajo el proxy de Cloudflare. Las URL de versiones y de `workers.dev` quedan desactivadas por defecto. Solo durante la activación inicial del dominio se puede mantener el acceso provisional con `workersDevTemporal` en `config.local.json`.
+El nombre se define en `src/data/sitio.ts` y el dominio, en `src/data/dominio.json`. Mientras el dominio termine en `.example`, no se puede desplegar. Cloudflare fuerza HTTPS y una regla de redirección permanente (308) envía `www` al dominio principal conservando la ruta y los parámetros. El registro DNS de `www` debe estar bajo el proxy de Cloudflare. Las URL de versiones y de `workers.dev` quedan desactivadas por defecto. Solo durante la activación inicial del dominio se puede mantener el acceso provisional con `workersDevTemporal` en `config.local.json`.
 
 ## Rendimiento e indexación
 

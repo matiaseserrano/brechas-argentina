@@ -1,9 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { conCuenta, config } from './scripts/config.mjs'
-import { provisorio, sitio } from './src/data/sitio.ts'
 import { bindings, defineConfig, exports } from 'cf/config'
 
-if (conCuenta && provisorio)
-  throw new Error('Definí el nombre y el dominio en src/data/sitio.ts antes de desplegar')
+// Se lee sin importarlo: en desarrollo, el plugin de Cloudflare bloquea los archivos que importa esta
+// configuración, y las páginas también lo usan.
+const { dominio } = JSON.parse(readFileSync('src/data/dominio.json', 'utf8'))
+
+if (conCuenta && dominio.endsWith('.example'))
+  throw new Error('Definí el dominio en src/data/dominio.json antes de desplegar')
 
 export default defineConfig({
   accountId: config.accountId,
@@ -11,7 +15,7 @@ export default defineConfig({
     name: 'brechas-argentina',
     entrypoint: './src/worker.ts',
     compatibilityDate: '2026-12-10',
-    domains: config.zona ? [sitio.dominio] : [],
+    domains: config.zona ? [dominio] : [],
     workersDev: config.workersDevTemporal === true,
     previewUrls: false,
     observability: { enabled: false },

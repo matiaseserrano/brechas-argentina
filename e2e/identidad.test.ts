@@ -46,3 +46,17 @@ test('la portada se presenta con el nombre propio y reconoce el proyecto origina
   expect(portada.title).toContain('Argentina')
   expect(portada.querySelector('.credito')!.innerHTML).toContain('https://github.com/midudev/brechas.es')
 })
+
+test('la configuración de Cloudflare no importa archivos del sitio', async () => {
+  // En desarrollo, el plugin de Cloudflare no deja leer lo que importa cloudflare.config.ts:
+  // si es un archivo de src/, todas las páginas que lo usan responden 500.
+  const config = await Bun.file('cloudflare.config.ts').text()
+  const importados = new Bun.Transpiler({ loader: 'ts' }).scanImports(config).map(({ path }) => path)
+  expect(importados).toContain('cf/config')
+  expect(importados.filter((ruta) => ruta.includes('src/'))).toEqual([])
+})
+
+test('el README muestra la portada del proyecto', async () => {
+  const [, ruta] = (await Bun.file('README.md').text()).match(/^!\[[^\]]+\]\(([^)]+)\)/)!
+  expect(await Bun.file(ruta).exists()).toBe(true)
+})

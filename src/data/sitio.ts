@@ -1,9 +1,12 @@
+import identidad from './dominio.json' with { type: 'json' }
+
 /**
- * Identidad del sitio. El nombre y el dominio son provisorios: mientras el dominio termine en `.example`,
- * `cloudflare.config.ts` no deja desplegar. Si los cambiás, actualizá también `public/robots.txt` y
+ * Identidad del sitio. El nombre y el dominio son provisorios: el dominio se define en
+ * `dominio.json`, que también lee `cloudflare.config.ts`. Mientras termine en `.example`, no se
+ * puede desplegar. Si los cambiás, actualizá también `public/robots.txt` y
  * `public/site.webmanifest`: `e2e/identidad.test.ts` comprueba que coincidan.
  */
-const dominio = 'brechas-argentina.example'
+const { dominio } = identidad
 
 export const sitio = {
   nombre: 'Brechas Argentina',
@@ -15,5 +18,3 @@ export const sitio = {
   /** Proyecto original, con licencia MIT. */
   origen: 'https://github.com/midudev/brechas.es',
 }
-
-export const provisorio = dominio.endsWith('.example')
