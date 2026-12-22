@@ -74,20 +74,17 @@ function cargarDatos(): Promise<DatosLocales | null> {
         if (!raw) return null
         const conteo = new Int32Array(raw.e.length)
         const ultima = new Array<string>(raw.e.length).fill('')
-        const clavesSector = raw.e.map((e) => claveSector(e[6]))
+        const clavesSector = raw.e.map((e) => claveSector(e[3]))
         const brechas: BrechaLocal[] = new Array(raw.b.length)
         for (let i = 0; i < raw.b.length; i++) {
           const [ei, fechaIso, riesgoIdx, resumen, extraNorm, revisar] = raw.b[i]
-          const [id, nombre, ibex35, gran_empresa, publica, participacion_publica] = raw.e[ei]
+          const [id, nombre, publica] = raw.e[ei]
           conteo[ei]++
           if (!ultima[ei]) ultima[ei] = fechaIso
           brechas[i] = {
             empresa: id,
             nombre,
-            ibex35,
-            gran_empresa,
             publica,
-            participacion_publica,
             fecha: fechaIso,
             riesgo: riesgos[riesgoIdx],
             riesgoIdx,
@@ -102,21 +99,18 @@ function cargarDatos(): Promise<DatosLocales | null> {
         const alfabetico = new Intl.Collator('es').compare
         for (let i = 0; i < raw.e.length; i++) {
           if (!conteo[i]) continue
-          const [id, nombre, ibex35, gran_empresa, publica, participacion_publica] = raw.e[i]
+          const [id, nombre, publica] = raw.e[i]
           if (conteo[i] > 1) repetidas.add(id)
           empresasOrdenadas.push({
             id,
             nombre,
-            ibex35,
-            gran_empresa,
             publica,
-            participacion_publica,
             brechas: conteo[i],
             ultima: ultima[i],
           })
         }
         empresasOrdenadas.sort((a, b) => alfabetico(a.nombre, b.nombre))
-        return { brechas, empresasOrdenadas, repetidas, sectores: [...new Set(raw.e.map((e) => e[6]))] }
+        return { brechas, empresasOrdenadas, repetidas, sectores: [...new Set(raw.e.map((e) => e[3]))] }
       })
       .catch(() => {
         promesaDatos = undefined
@@ -130,65 +124,26 @@ function cargarDatos(): Promise<DatosLocales | null> {
 void cargarDatos()
 
 function leyendaHtml(lista: (Distintivos & { revisar?: boolean })[]) {
-  let pendiente = false
-  let ibex = false
-  let publica = false
-  let factura = false
-  let participada = false
-  for (const e of lista) {
-    if (!pendiente && e.revisar) pendiente = true
-    if (!ibex && e.ibex35) ibex = true
-    if (!publica && e.publica) publica = true
-    if (!factura && e.gran_empresa) factura = true
-    if (!participada && e.participacion_publica) participada = true
-    if (pendiente && ibex && publica && factura && participada) break
-  }
   const items: [string, string][] = []
-  if (pendiente) items.push(['pendiente', 'Alcance por confirmar'])
-  if (ibex) items.push(['ibex', 'IBEX 35'])
-  if (publica) items.push(['publica', 'Sector público'])
-  if (factura) items.push(['factura', 'Factura +1.000 M€'])
-  if (participada) items.push(['participada', 'Participación pública'])
+  if (lista.some((e) => e.revisar)) items.push(['pendiente', 'Alcance por confirmar'])
+  if (lista.some((e) => e.publica)) items.push(['publica', 'Sector público'])
   if (!items.length) return ''
   return `<ul class="leyenda-lista" aria-hidden="true">${items
     .map(([clase, texto]) => `<li>${iconoUse(clase, 15)}${texto}</li>`)
     .join('')}</ul>`
 }
 
-function etiquetasIconosHtml(empresa: Distintivos & { nombre: string }, porConfirmar: boolean) {
-  const { nombre, ibex35, gran_empresa, publica, participacion_publica } = empresa
+function etiquetasIconosHtml({ publica }: Distintivos, porConfirmar: boolean) {
   const partes: string[] = []
   if (porConfirmar)
     partes.push(
       `<span class="icono pendiente" role="img" aria-label="Alcance por confirmar">${iconoUse('pendiente', 17)}</span>`,
     )
-  if (ibex35) {
-    if (ibex35 === nombre)
-      partes.push(
-        `<span class="icono ibex-propia" role="img" aria-label="IBEX 35">${iconoUse('ibex', 17)}</span>`,
-      )
-    else {
-      const d = esc(`Pertenece al grupo ${ibex35}, que forma parte del IBEX 35`)
-      partes.push(
-        `<span class="icono" role="img" aria-label="${d}" data-d="${d}">${iconoUse('ibex', 17)}</span>`,
-      )
-    }
-  }
   if (publica) {
     const fija = publica === 'empresa' ? 'publica-empresa' : 'publica-organismo'
     const label = publica === 'empresa' ? 'Empresa pública' : 'Organismo público'
     partes.push(
       `<span class="icono ${fija}" role="img" aria-label="${label}">${iconoUse('publica', 17)}</span>`,
-    )
-  }
-  if (gran_empresa)
-    partes.push(
-      `<span class="icono factura" role="img" aria-label="Factura +1.000 M€">${iconoUse('factura', 17)}</span>`,
-    )
-  if (participacion_publica) {
-    const d = esc('Participación pública: ' + participacion_publica)
-    partes.push(
-      `<span class="icono" role="img" aria-label="${d}" data-d="${d}">${iconoUse('participada', 17)}</span>`,
     )
   }
   return partes.length ? `<span class="etiquetas">${partes.join('')}</span>` : ''
@@ -244,7 +199,7 @@ function renderLocal(datos: DatosLocales, vista: Vista, filtros: Filtros) {
     (filtradas.length === 1 ? ' brecha en ' : ' brechas en ') +
     ids.size +
     (ids.size === 1 ? ' empresa' : ' empresas')
-  const descripcion = `${titulo}: ${total} en España, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
+  const descripcion = `${titulo}: ${total} en Argentina, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
   const noindex = !!filtros.q || !filtradas.length
   const url = ruta(vista, filtros)
   const path = url.split('?')[0]

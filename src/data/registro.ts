@@ -3,14 +3,8 @@ export type Riesgo = (typeof riesgos)[number]
 
 /** Columnas de la empresa que deciden sus etiquetas. */
 export interface Distintivos {
-  /** Sociedad del IBEX 35: la propia empresa o su matriz. */
-  ibex35: string | null
-  /** 1 si factura más de 1.000 millones de euros al año. */
-  gran_empresa: number
   /** Empresa pública, organismo público o null si es privada. */
   publica: 'empresa' | 'organismo' | null
-  /** Administración con menos de la mitad del capital, como «SEPI, 10 %». */
-  participacion_publica: string | null
 }
 export interface Resumen extends Distintivos {
   empresa: string
@@ -34,12 +28,9 @@ export interface Sancion {
   empresa: string
   fecha: string
   autoridad: string
-  /** Una resolución es un procedimiento cuyo resultado no recoge la ficha. */
-  tipo: 'multa' | 'infraccion' | 'apercibimiento' | 'resolucion'
-  /** Multa fijada, en euros, o null si no consta. */
+  tipo: 'multa' | 'apercibimiento' | 'suspension' | 'clausura'
+  /** Multa en pesos, sin actualizar, o null si no consta. */
   importe: number | null
-  /** Lo que se pagó con las reducciones, si consta. */
-  pagado: number | null
   nota: string | null
   expediente: string | null
   url: string | null

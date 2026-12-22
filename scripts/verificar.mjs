@@ -23,19 +23,14 @@ import {
 const { brechas, empresas, historial, fuentes, origenes, sanciones } = leerRegistro()
 const anios = [...new Set(brechas.map((b) => b.fecha.slice(0, 4)))]
 
-for (const { id, sector, publica, participacion_publica } of empresas) {
+for (const { id, sector, publica } of empresas) {
   // Va sin escapar en las direcciones y en los atributos del buscador.
   assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'Identificador de empresa')
   accessSync('public' + original(id))
   assert(historial.has(id), 'Empresa sin brechas: ' + id)
   assert(sector !== 'Administración' || publica, 'Falta la etiqueta del sector público en ' + id)
-  assert(!publica || !participacion_publica, 'Etiquetas públicas incompatibles en ' + id)
 }
-const etiquetadas = new Set(
-  empresas
-    .filter((e) => e.ibex35 || e.gran_empresa || e.publica || e.participacion_publica)
-    .map((e) => e.id),
-)
+const etiquetadas = new Set(empresas.filter((e) => e.publica).map((e) => e.id))
 const documentadas = new Set(fuentes.map(slug))
 for (const caso of brechas) assert(documentadas.has(slug(caso)), 'Faltan fuentes en ' + slug(caso))
 // El correo que una entidad envía a sus clientes no tiene enlace: las copias web muestran al destinatario.
@@ -74,8 +69,7 @@ for (const id of porOrigen)
   )
 for (const s of sanciones) {
   if (s.url) enlaceWeb(s.url)
-  assert(s.tipo !== 'multa' || s.importe || s.pagado, 'Multa sin importe en ' + slug(s))
-  assert(!s.importe || !s.pagado || s.pagado <= s.importe, 'Pagó más que la multa en ' + slug(s))
+  assert(s.tipo !== 'multa' || s.importe, 'Multa sin importe en ' + slug(s))
 }
 // Algunos programas de correo cortan los enlaces más largos.
 for (const b of brechas) {
@@ -88,7 +82,7 @@ for (const b of brechas) {
   ])
     assert(length <= 2000, `Correo de ${length} caracteres en ${slug(b)}`)
 }
-assert.equal(parecidos('iberdola', empresas)[0].id, 'iberdrola')
+assert.equal(parecidos('despgar', empresas)[0].id, 'despegar')
 assert.deepEqual(parecidos('xyzw', empresas), [])
 
 for (const { id, url } of medios) {
@@ -384,10 +378,10 @@ if (host) {
   )
 
   // Cada combinación de filtros tiene una sola URL.
-  const combinada = ruta('brechas', { anio: '2026', riesgo: 'Alto', q: 'dni' })
+  const combinada = ruta('brechas', { anio: '2025', riesgo: 'Alto', q: 'dni' })
   for (const [origen, destino] of [
-    ['/brechas/?anio=2026&riesgo=alto&q=dni', combinada],
-    ['/brechas/riesgo-alto/2026/?q=dni', combinada],
+    ['/brechas/?anio=2025&riesgo=alto&q=dni', combinada],
+    ['/brechas/riesgo-alto/2025/?q=dni', combinada],
     ['/empresas/?anio=&riesgo=&reiteradas=1&q=', ruta('empresas', { reiteradas: true })],
     ['/brechas/?anio=&riesgo=&sector=salud&q=', ruta('brechas', { sector: 'salud' })],
   ]) {
@@ -398,9 +392,9 @@ if (host) {
   const busqueda = await (await pedir(combinada)).text()
   assert(busqueda.includes('noindex') && contar(busqueda, /href="\/brecha\//g) > 0)
   // Una búsqueda sin resultados propone nombres parecidos y cómo avisar.
-  for (const path of ['/brechas/?q=iberdola', '/empresas/?q=iberdola']) {
+  for (const path of ['/brechas/?q=despgar', '/empresas/?q=despgar']) {
     const [, vacia] = (await (await pedir(path)).text()).split('id="empty"')
-    assert(vacia.includes('href="/empresa/iberdrola/"') && vacia.includes('href="/avisar/"'), path)
+    assert(vacia.includes('href="/empresa/despegar/"') && vacia.includes('href="/avisar/"'), path)
   }
   for (const path of [
     '/brechas/sector-nada/',

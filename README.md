@@ -2,7 +2,7 @@
 
 Registro público de brechas de seguridad y exposición de datos personales en Argentina. Cada ficha recoge la organización, la fecha, los datos afectados, el nivel de riesgo y las fuentes públicas del caso.
 
-> **En construcción.** El nombre y el dominio son provisorios, y el registro todavía trae las fichas de muestra de España. No está publicado.
+> **En construcción.** El nombre y el dominio son provisorios. El sitio todavía no está publicado.
 
 Es un fork de [brechas.es](https://github.com/midudev/brechas.es), de Miguel Ángel Durán (midudev).
 
@@ -16,7 +16,7 @@ Es un fork de [brechas.es](https://github.com/midudev/brechas.es), de Miguel Án
 
 ## Colaborar
 
-Podés abrir un pull request con una corrección, una mejora o un incidente **ya público**. Incluí la fuente. Los issues y los pull requests son públicos: para información confidencial leé [SECURITY.md](.github/SECURITY.md).
+Podés abrir un pull request con una corrección, una mejora o un incidente **ya público**. Incluí la fuente: los pasos están en [DEVELOPMENT.md](DEVELOPMENT.md#agregar-un-incidente). Los issues y los pull requests son públicos: para información confidencial leé [SECURITY.md](.github/SECURITY.md).
 
 Para instalar el proyecto, seguí [DEVELOPMENT.md](DEVELOPMENT.md).
 

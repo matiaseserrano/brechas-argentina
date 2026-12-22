@@ -46,7 +46,7 @@ describe('límite por IP', () => {
           jsonrpc: '2.0',
           id: 1,
           method: 'tools/call',
-          params: { name: 'search_breaches', arguments: { company: 'iberdrola' } },
+          params: { name: 'search_breaches', arguments: { company: 'despegar' } },
         }),
       }).then(async (r) => ((await r.json()) as any).result.isError === true)
     const primera = await buscar('curl/7.88.1')

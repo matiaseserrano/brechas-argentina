@@ -16,20 +16,20 @@ beforeAll(() => abrir('/brechas/'))
 
 test('la búsqueda filtra sin recargar y deja la URL', async () => {
   const todas = fichas().length
-  escribir($<HTMLInputElement>('#buscar'), 'iberdrola')
-  await hasta(() => location.search === '?q=iberdrola')
+  escribir($<HTMLInputElement>('#buscar'), 'despegar')
+  await hasta(() => location.search === '?q=despegar')
   expect(fichas().length).toBeGreaterThan(0)
   expect(fichas().length).toBeLessThan(todas)
   await comoElServidor()
 })
 
 test('la búsqueda encuentra las palabras en cualquier orden', async () => {
-  escribir($<HTMLInputElement>('#buscar'), 'iberdrola dni')
-  await hasta(() => location.search === '?q=iberdrola+dni')
+  escribir($<HTMLInputElement>('#buscar'), 'despegar correo')
+  await hasta(() => location.search === '?q=despegar+correo')
   const enOrden = fichas()
   expect(enOrden.length).toBeGreaterThan(0)
-  escribir($<HTMLInputElement>('#buscar'), 'dni  iberdrola')
-  await hasta(() => location.search === '?q=dni++iberdrola')
+  escribir($<HTMLInputElement>('#buscar'), 'correo  despegar')
+  await hasta(() => location.search === '?q=correo++despegar')
   expect(fichas()).toEqual(enOrden)
   await comoElServidor()
 })
@@ -51,10 +51,10 @@ test('los filtros llevan a su URL canónica', async () => {
 
 test('sin resultados propone la empresa parecida', async () => {
   $('#limpiar').click()
-  escribir($<HTMLInputElement>('#buscar'), 'iberdola')
+  escribir($<HTMLInputElement>('#buscar'), 'despgar')
   const sugerencia = await hasta(() => document.querySelector('#empty .sugerencia a'))
-  expect(sugerencia.getAttribute('href')).toBe('/empresa/iberdrola/')
-  expect(location.pathname + location.search).toBe('/brechas/?q=iberdola')
+  expect(sugerencia.getAttribute('href')).toBe('/empresa/despegar/')
+  expect(location.pathname + location.search).toBe('/brechas/?q=despgar')
 })
 
 test('en el móvil, al volver atrás con el cajón abierto las fichas marcan el filtro de la URL', async () => {

@@ -42,15 +42,7 @@ declare module 'virtual:registro-estatico' {
     descripcion: string
   }
   export interface RegistroCliente {
-    e: [
-      id: string,
-      nombre: string,
-      ibex35: string | null,
-      gran_empresa: number,
-      publica: 'empresa' | 'organismo' | null,
-      participacion_publica: string | null,
-      sector: string,
-    ][]
+    e: [id: string, nombre: string, publica: 'empresa' | 'organismo' | null, sector: string][]
     b: [
       empresaIdx: number,
       fecha: string,

@@ -48,10 +48,7 @@ function registroEstaticoPlugin() {
             empresa: b.empresa,
             nombre: e.nombre,
             sector: e.sector,
-            ibex35: e.ibex35,
-            gran_empresa: e.gran_empresa,
             publica: e.publica,
-            participacion_publica: e.participacion_publica,
             fecha: b.fecha,
             fechaMs: Date.parse(b.fecha),
             riesgo: b.riesgo,
@@ -77,15 +74,7 @@ function registroEstaticoPlugin() {
         })
         const indiceEmpresa = new Map(empresasRaw.map((e, i) => [e.id, i]))
         const registroCliente = {
-          e: empresasRaw.map((e) => [
-            e.id,
-            e.nombre,
-            e.ibex35,
-            e.gran_empresa,
-            e.publica,
-            e.participacion_publica,
-            e.sector,
-          ]),
+          e: empresasRaw.map((e) => [e.id, e.nombre, e.publica, e.sector]),
           b: brechas.map((b) => [
             indiceEmpresa.get(b.empresa),
             b.fecha,
@@ -122,8 +111,6 @@ export default defineConfig({
     endpoint: { entrypoint: './src/data/sin-imagen.ts' },
   },
   session: false,
-  // Fichas unidas a otra del mismo incidente.
-  redirects: { '/brecha/renfe-2026-10-03/': '/brecha/renfe-2026-09-25/' },
   integrations: [
     { name: 'estilos', hooks: { 'astro:build:done': estilos } },
     {
