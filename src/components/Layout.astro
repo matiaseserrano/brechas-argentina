@@ -5,6 +5,7 @@ import Icon from './Icon.astro'
 import Huella from './Huella.astro'
 import Transiciones from './Transiciones.astro'
 import { autor } from '../data/autor'
+import { fuente } from '../data/certar'
 import { sitio } from '../data/sitio'
 import { iconosLista, icons } from '../data/iconos'
 import { fecha } from '../data/registro'
@@ -119,8 +120,8 @@ const page = {
       inLanguage: 'es-AR',
       isAccessibleForFree: true,
       license: dataset.licencia,
-      creator: { '@type': 'Organization', name: 'Agencia Española de Protección de Datos' },
-      spatialCoverage: 'España',
+      creator: { '@type': 'Organization', name: fuente },
+      spatialCoverage: 'Argentina',
       temporalCoverage: dataset.periodo,
       isBasedOn: dataset.fuentes,
       distribution: dataset.archivos.map(([encodingFormat, url]) => ({

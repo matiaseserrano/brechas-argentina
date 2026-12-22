@@ -12,7 +12,6 @@
     "datos": "node scripts/datos.mjs",
     "avisos": "node scripts/avisos.mjs",
     "correo": "node scripts/correo.mjs",
-    "informes": "node scripts/informes.mjs",
     "muestra": "node scripts/muestra.mjs",
     "verificar": "node scripts/verificar.mjs",
     "e2e": "bun test --isolate",

@@ -49,12 +49,6 @@ test('al escribir filtra la lista y cambia la URL; al borrar o volver repone la 
   comoAlPrincipio()
 })
 
-test('«Cómo se producen» avisa de que una notificación puede indicar varias vías', () => {
-  const grafica = [...document.querySelectorAll('.contexto .grafica')].find(
-    (figura) => $('h3', figura).textContent === 'Cómo se producen',
-  )!
-  // Debajo de las barras, para que queden a la altura de las de «Gravedad para las personas».
-  expect($('.barras + .aclaracion', grafica).textContent).toContain(
-    'Una misma notificación puede indicar varias vías',
-  )
+test('el contexto aclara que no todos los incidentes son brechas de datos', () => {
+  expect($('.contexto .entradilla').textContent).toMatch(/No todos son brechas de\s+datos personales/)
 })
