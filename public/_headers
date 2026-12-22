@@ -37,8 +37,6 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /medios/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
-/midudev.webp
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /huella.svg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /favicon.ico

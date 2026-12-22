@@ -1,4 +1,4 @@
-const formatoMes = new Intl.DateTimeFormat('es-ES', {
+const formatoMes = new Intl.DateTimeFormat('es-AR', {
   timeZone: 'UTC',
   month: 'long',
   year: 'numeric',

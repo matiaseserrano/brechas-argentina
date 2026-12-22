@@ -56,7 +56,7 @@ async function comprobar(caja: HTMLElement, alPedirAyuda: () => void) {
   }
 }
 
-const formato = new Intl.NumberFormat('es-ES', { useGrouping: 'always' })
+const formato = new Intl.NumberFormat('es-AR', { useGrouping: 'always' })
 const cifradoDisponible = !!globalThis.crypto?.subtle
 const codificador = new TextEncoder()
 let clavePublica: Promise<CryptoKey> | undefined

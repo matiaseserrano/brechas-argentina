@@ -3,9 +3,10 @@ import { setTimeout as wait } from 'node:timers/promises'
 
 import { ejecutarCf } from './cf.mjs'
 import { config } from './config.mjs'
+import { sitio } from '../src/data/sitio.ts'
 const { zona, namespace, regla } = config
 if (!zona || !namespace || !regla) throw Error('Completa config.local.json para activar el correo')
-const dominio = 'brechas.es'
+const { dominio } = sitio
 // El DNS local puede recordar durante un rato que no había registros MX.
 const dns = new Resolver()
 dns.setServers(['1.1.1.1', '8.8.8.8'])
@@ -29,7 +30,7 @@ async function activar() {
       (r) =>
         r.id === regla &&
         r.enabled &&
-        r.matchers[0].value === 'aviso@brechas.es' &&
+        r.matchers[0].value === sitio.correo &&
         // El Worker de brechas-avisos o, si está desactivado, el reenvío al buzón.
         ['worker', 'forward'].includes(r.actions[0].type),
     )

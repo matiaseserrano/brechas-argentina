@@ -18,9 +18,9 @@ export const totalAnual = ({ mensual, anual }: SerieBase, year: string) =>
 export const ciber = 'Ciberincidente: '
 export const ordenar = (tabla: Tabla) => Object.entries(tabla).sort((a, b) => b[1] - a[1])
 
-const formato = new Intl.NumberFormat('es-ES')
-const compacto = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
-const proporcion = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 })
+const formato = new Intl.NumberFormat('es-AR')
+const compacto = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 })
+const proporcion = new Intl.NumberFormat('es-AR', { style: 'percent', maximumFractionDigits: 0 })
 export const numero = (valor: number) => formato.format(valor)
 export const decimal = (valor: number) => compacto.format(valor)
 export const millones = (valor: number) => decimal(valor / 1e6)
@@ -29,17 +29,17 @@ export const porcentaje = (valor: number, total: number) =>
   proporcion.format(valor ? Math.max(valor / total, 0.01) : 0)
 
 // Formateadores cacheados: <Columnas /> los invoca 58 veces en cada render.
-const mesLargoAnio = new Intl.DateTimeFormat('es-ES', {
+const mesLargoAnio = new Intl.DateTimeFormat('es-AR', {
   timeZone: 'UTC',
   month: 'long',
   year: 'numeric',
 })
-const mesCortoAnio = new Intl.DateTimeFormat('es-ES', {
+const mesCortoAnio = new Intl.DateTimeFormat('es-AR', {
   timeZone: 'UTC',
   month: 'short',
   year: 'numeric',
 })
-const soloMes = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', month: 'long' })
+const soloMes = new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', month: 'long' })
 
 export function nombreMes(mes: string, formatoMes: 'largo' | 'corto' | 'mes' = 'largo') {
   const fecha = new Date(mes + '-01T12:00:00Z')

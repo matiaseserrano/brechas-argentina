@@ -12,8 +12,10 @@ import Graves from '../components/Graves.astro'
 import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
 import Medios from '../components/Medios.astro'
+import { medios } from '../data/medios'
 import * as datos from '../data/consultas'
 import { slug } from '../data/registro'
+import { sitio } from '../data/sitio'
 
 export const prerender = false
 
@@ -27,8 +29,8 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
 ---
 
 <Layout
-  title="Registro de brechas de seguridad en España"
-  description={`Consulta ${brechas} brechas de seguridad documentadas en ${empresas} empresas en España. Busca por empresa, año o riesgo y revisa los datos afectados y las fuentes.`}
+  title="Registro de brechas de seguridad en Argentina"
+  description={`Consulta ${brechas} brechas de seguridad documentadas en ${empresas} empresas en Argentina. Busca por empresa, año o riesgo y revisa los datos afectados y las fuentes.`}
   items={ultimas.map((b) => '/brecha/' + slug(b) + '/')}
   {revision}
   transiciones
@@ -37,8 +39,8 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
   <section class="intro">
     <Huella id="huella-g" />
     <h1>
-      brechas.es{' '}
-      <span>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</span>
+      {sitio.nombre}{' '}
+      <span>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en Argentina</span>
     </h1>
     <a class="manifest" href="/manifiesto/">
       Leer el manifiesto <Icon name="arrow" size={17} />
@@ -64,6 +66,6 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
   </section>
   <Ayuda />
   <Contexto />
-  <Medios />
+  {medios.length > 0 && <Medios />}
   <script src="../buscador-portada.ts"></script>
 </Layout>

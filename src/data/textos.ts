@@ -1,8 +1,9 @@
 import { fecha, riesgos, type Brecha, type Resumen } from './registro.ts'
+import { sitio } from './sitio.ts'
 
 /** Google puede recortar los títulos y las descripciones más largos. */
 export const limites = { titulo: 65, descripcion: 165 }
-const marca = ' · brechas.es'
+export const marca = ' · ' + sitio.nombre
 
 /** La primera opción que cabe. Van de la más completa a la más corta. */
 const elegir = (maximo: number, ...opciones: string[]) =>
@@ -11,7 +12,7 @@ const elegir = (maximo: number, ...opciones: string[]) =>
 /** Añade el nombre de la web solo si cabe: Google ya lo muestra encima del título. */
 export const conMarca = (titulo: string) => elegir(limites.titulo, titulo + marca, titulo)
 
-const mesAnio = /* @__PURE__ */ new Intl.DateTimeFormat('es-ES', {
+const mesAnio = /* @__PURE__ */ new Intl.DateTimeFormat('es-AR', {
   timeZone: 'UTC',
   month: 'long',
   year: 'numeric',

@@ -59,7 +59,7 @@ export const original = (id: string) => '/logos/' + id + '.png'
 export const miniatura = (id: string) => '/logos/' + id + '.avif'
 // Crear un formateador cuesta más que usarlo, y cada lista escribe cientos de fechas.
 const formato = (month: 'short' | 'long') =>
-  new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', day: 'numeric', month, year: 'numeric' })
+  new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', day: 'numeric', month, year: 'numeric' })
 // PURE los deja fuera del JavaScript del buscador, que no escribe fechas.
 const largo = /* @__PURE__ */ formato('long')
 const corto = /* @__PURE__ */ formato('short')

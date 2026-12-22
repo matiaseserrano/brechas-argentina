@@ -9,6 +9,7 @@ import { fecha, miniatura, original, riesgos, slug } from '../src/data/registro.
 import { claveSector, ruta } from '../src/data/filtros.ts'
 import { datos, datosConGuia } from '../src/data/guias.ts'
 import { guias } from '../src/data/guias-textos.ts'
+import { sitio } from '../src/data/sitio.ts'
 
 const sha1 = (partes) => {
   const h = createHash('sha1')
@@ -148,7 +149,7 @@ export async function tarjetas({ dir }) {
       ctx.fillStyle = '#fcfbf8'
       ctx.fillRect(0, 0, 1200, 630)
       ctx.drawImage(huella, 68, 54, 51, 54)
-      texto('brechas.es', 132, 98, '50px RegistroSerif')
+      texto(sitio.nombre, 132, 98, '50px RegistroSerif')
       ctx.textAlign = 'right'
       texto(categoria.toUpperCase(), 1130, 92, '24px RegistroSans', rojo)
       ctx.textAlign = 'left'
@@ -189,7 +190,7 @@ export async function tarjetas({ dir }) {
     categoria: 'Registro público',
     titulo,
     pie: total,
-    detalle: 'España',
+    detalle: 'Argentina',
   })
 
   const sectores = new Map(empresas.map((e) => [e.id, e.sector]))

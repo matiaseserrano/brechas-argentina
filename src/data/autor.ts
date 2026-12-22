@@ -1,6 +1,6 @@
 export const autor = {
-  nombre: 'Miguel Ángel Durán',
-  residencia: 'El Prat de Llobregat (Barcelona), España',
-  linkedin: 'https://www.linkedin.com/in/midudev/',
-  github: 'https://github.com/midudev',
+  nombre: 'Matías Serrano',
+  oficio: 'arquitecto de software',
+  residencia: 'Argentina',
+  github: 'https://github.com/matiaseserrano',
 }

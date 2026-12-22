@@ -10,6 +10,7 @@ import { parecidos } from '../src/data/parecidos.ts'
 import { diasHastaAviso } from '../src/data/plazos.ts'
 import { asuntoSupresion, correo, solicitud, supresion } from '../src/data/pregunta.ts'
 import { graves, original, riesgos, slug } from '../src/data/registro.ts'
+import { sitio } from '../src/data/sitio.ts'
 import {
   conMarca,
   descripcionBrecha,
@@ -133,7 +134,7 @@ const destacadas = graves.riesgos
 
 const host = process.argv[2]
 if (host) {
-  const site = 'https://brechas.es'
+  const site = sitio.url
   const pedir = (path) => fetch(new URL(path, host), { redirect: 'manual' })
   const contar = (html, patron) => html.match(patron)?.length ?? 0
   const sectorDe = new Map(empresas.map((e) => [e.id, claveSector(e.sector)]))

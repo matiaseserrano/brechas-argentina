@@ -9,6 +9,7 @@ import { codigoTransiciones } from './src/data/transiciones.ts'
 import { normalizar } from './src/data/busqueda.ts'
 import { codigoDatos, leerDatos } from './src/data/guias.ts'
 import { riesgos } from './src/data/registro.ts'
+import { sitio } from './src/data/sitio.ts'
 
 const hashTransiciones = 'sha256-' + createHash('sha256').update(codigoTransiciones).digest('base64')
 
@@ -136,12 +137,12 @@ function aepdPortadaPlugin() {
         mensual
           .filter(({ periodo }) => periodo.startsWith(year))
           .reduce((total, { valor }) => total + valor, 0)
-      const mesLargo = new Intl.DateTimeFormat('es-ES', {
+      const mesLargo = new Intl.DateTimeFormat('es-AR', {
         timeZone: 'UTC',
         month: 'long',
         year: 'numeric',
       })
-      const soloMes = new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', month: 'long' })
+      const soloMes = new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', month: 'long' })
       const fechaDe = (m) => new Date(m + '-01T12:00:00Z')
       const year = ultimo.mes.slice(0, 4)
       const previo = String(Number(year) - 1)
@@ -187,7 +188,7 @@ function sinModulePreloadPlugin() {
 }
 
 export default defineConfig({
-  site: 'https://brechas.es',
+  site: sitio.url,
   // No usamos astro:assets en runtime: evita empaquetar el endpoint /_image y ~43 KB muertos en el Worker.
   adapter: cloudflare({ imageService: 'custom' }),
   image: {
